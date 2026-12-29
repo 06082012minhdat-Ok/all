@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Góc Liên Kết</title>
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f9f6ea;
+  --card: #fffdf8;
+  --ink: #2a2944;
+  --line: #e4eadb;
+  --green: #0b7259;
+  --yellow: #f7cf5a;
+  --r: 22px 8px 20px 10px/10px 20px 8px 22px;
+}
+.dark {
+  --bg: #1c1b2a;
+  --card: #29283c;
+  --ink: #f3efe0;
+  --line: #29293d;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background-color: var(--bg);
+  background-image: linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 32px 32px;
+  color: var(--ink);
+  font:
+    15px/1.5 "Be Vietnam Pro",
+    sans-serif;
+}
+h1,
+h2,
+h3,
+button,
+.hand,
+select,
+.big {
+  font-family: "Patrick Hand", cursive;
+  font-weight: 400;
+  margin: 0;
+}
+.wrap {
+  max-width: 1180px;
+  margin: auto;
+  padding: 22px 16px 60px;
+}
+header,
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+header {
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+h1 {
+  font-size: 36px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.layout {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+.box,
+button,
+input,
+textarea,
+select {
+  border: 2px solid var(--ink);
+  border-radius: var(--r);
+  background: var(--card);
+  color: var(--ink);
+}
+.box {
+  box-shadow: 5px 6px 0 #2a29442b;
+}
+button,
+select {
+  font-size: 19px;
+  padding: 6px 15px;
+  cursor: pointer;
+  box-shadow: 3px 4px 0 var(--ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition:
+    translate 0.15s,
+    box-shadow 0.15s;
+}
+button:hover {
+  translate: -1px -2px;
+  box-shadow: 4px 6px 0 var(--ink);
+}
+button:active {
+  translate: 3px 4px;
+  box-shadow: 0 0 0 var(--ink);
+}
+:focus-visible {
+  outline: 3px dashed #e5862d;
+  outline-offset: 3px;
+}
+.main {
+  background: var(--green);
+  color: #fff;
+}
+nav {
+  position: sticky;
+  top: 14px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+nav button {
+  border-color: transparent;
+  box-shadow: none;
+  background: none;
+  width: 100%;
+}
+nav button.on {
+  background: var(--green);
+  color: #fff;
+  border-color: var(--ink);
+  box-shadow: 3px 4px 0 var(--ink);
+}
+nav small {
+  margin-left: auto;
+  font-size: 16px;
+  opacity: 0.7;
+}
+.ic {
+  width: 28px;
+  height: 28px;
+  flex: none;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.hero {
+  background: var(--green);
+  color: #fff;
+  border-color: #2a2944;
+  padding: 24px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  overflow: hidden;
+}
+.big {
+  font-size: 72px;
+  line-height: 1.1;
+}
+.hero button {
+  background: var(--yellow);
+  color: #2a2944;
+  border-color: #2a2944;
+  margin-top: 14px;
+}
+.mascot {
+  width: min(360px, 100%);
+  height: auto;
+}
+.mascot g,
+.mascot path {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.float {
+  animation: float 4s ease-in-out infinite;
+}
+.tw {
+  animation: twinkle 2.6s ease-in-out infinite;
+}
+.mascot .tail {
+  transform-origin: 0 100%;
+  animation: wag 1.4s ease-in-out infinite alternate;
+}
+.eye {
+  animation: blink 4.5s infinite;
+}
+.trail {
+  animation: march 2s linear infinite;
+}
+.tools {
+  margin: 24px 0 8px;
+}
+input,
+textarea {
+  font: inherit;
+  padding: 10px 14px;
+  width: 100%;
+}
+#search {
+  flex: 1;
+  width: auto;
+  min-width: 180px;
+}
+#grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+  gap: 34px 22px;
+  padding-top: 22px;
+}
+.item {
+  position: relative;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  animation: pop 0.35s ease both;
+}
+.item::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 34%;
+  width: 32%;
+  height: 23px;
+  rotate: -3deg;
+  background: repeating-linear-gradient(45deg, #f7cf5acc 0 7px, #fbe29acc 7px 14px);
+}
+.item > a {
+  color: inherit;
+  text-decoration: none;
+  flex: 1;
+}
+.item > a:hover h3 {
+  text-decoration: underline wavy var(--green);
+}
+.pic {
+  width: 100%;
+  aspect-ratio: 16/10;
+  object-fit: cover;
+  border: 2px solid var(--ink);
+  border-radius: var(--r);
+  display: grid;
+  place-items: center;
+  background: #ffdce4;
+}
+.pic .ic {
+  width: 76px;
+  height: 76px;
+  stroke: #2a2944;
+  stroke-width: 1.5;
+}
+h3 {
+  font-size: 25px;
+  margin-top: 8px;
+  overflow-wrap: anywhere;
+}
+p {
+  margin: 4px 0;
+  overflow-wrap: anywhere;
+}
+.meta {
+  justify-content: space-between;
+  font-size: 13px;
+  margin: 8px 0;
+}
+.small {
+  font-size: 16px;
+  padding: 2px 10px;
+}
+.pin {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  background: var(--yellow);
+  color: #2a2944;
+  border: 2px solid #2a2944;
+  border-radius: var(--r);
+  padding: 0 10px;
+}
+.empty {
+  grid-column: 1/-1;
+  text-align: center;
+  padding: 30px;
+  font-size: 22px;
+}
+.skel {
+  height: 270px;
+  animation: twinkle 1.2s infinite;
+}
+.author {
+  margin-top: 42px;
+  padding: 24px;
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.avatar {
+  width: 140px;
+  height: 140px;
+  border: 3px solid var(--ink);
+  border-radius: 48% 52% 45% 55%/55% 46% 54% 45%;
+  background: #ffc9d6;
+  color: #2a2944;
+  box-shadow: 6px 6px 0 var(--yellow);
+  object-fit: cover;
+  display: grid;
+  place-items: center;
+  font: 68px "Patrick Hand";
+}
+.info {
+  flex: 1;
+  min-width: 220px;
+}
+.info p {
+  white-space: pre-line;
+}
+.info a {
+  color: var(--green);
+  font-weight: 600;
+}
+dialog {
+  width: min(430px, 93vw);
+  padding: 22px;
+  color: var(--ink);
+  animation: pop 0.25s ease;
+}
+dialog::backdrop {
+  background: #1c1b2a99;
+}
+dialog input,
+dialog textarea,
+dialog select {
+  width: 100%;
+  margin: 6px 0;
+  box-shadow: none;
+}
+dialog input[type="checkbox"] {
+  width: auto;
+}
+.msg {
+  color: #d23c4a;
+  min-height: 20px;
+}
+#toast {
+  position: fixed;
+  left: 50%;
+  bottom: 22px;
+  translate: -50% 0;
+  padding: 10px 20px;
+  font-size: 20px;
+  animation: pop 0.25s ease;
+  z-index: 5;
+}
+[hidden] {
+  display: none !important;
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(10px);
+  }
+}
+@keyframes float {
+  50% {
+    transform: translateY(-7px);
+  }
+}
+@keyframes twinkle {
+  50% {
+    opacity: 0.35;
+    transform: scale(0.75);
+  }
+}
+@keyframes wag {
+  from {
+    transform: rotate(-7deg);
+  }
+  to {
+    transform: rotate(9deg);
+  }
+}
+@keyframes blink {
+  0%,
+  93%,
+  100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.1);
+  }
+}
+@keyframes march {
+  to {
+    stroke-dashoffset: -30;
+  }
+}
+@media (max-width: 760px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  nav {
+    position: static;
+    flex-direction: row;
+    overflow-x: auto;
+  }
+  nav button {
+    width: auto;
+    white-space: nowrap;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+dialog label {
+  display: block;
+  margin: 6px 0;
+}
+</style>
+</head>
+<body>
+<svg hidden>
+  <symbol id="i-home" viewBox="0 0 32 32">
+    <path d="M6 14 16 5l10 9v13H6Z" fill="#f7cf5a"/>
+    <path d="M3 16 16 4l13 12M13 27v-8h6v8"/>
+  </symbol>
+  <symbol id="i-book" viewBox="0 0 32 32">
+    <path d="M16 8C12 5 7 5 3 7v19c4-2 9-2 13 1 4-3 9-3 13-1V7c-4-2-9-2-13 1Z" fill="#8fb4ff"/>
+    <path d="M16 8v19M7 12h5M7 17h5M20 12h5M20 17h5"/>
+  </symbol>
+  <symbol id="i-game" viewBox="0 0 32 32">
+    <path d="M10 9h12c6 0 9 14 5 16-3 1-5-5-7-5h-8c-2 0-4 6-7 5-4-2-1-16 5-16Z" fill="#c9b6ff"/>
+    <path d="M10 12v6M7 15h6M21 13h.1M24 17h.1"/>
+  </symbol>
+  <symbol id="i-tool" viewBox="0 0 32 32">
+    <path d="m5 27 2-8L21 5l6 6-14 14Z" fill="#f7cf5a"/>
+    <path d="m7 19 6 6M18 8l6 6"/>
+  </symbol>
+  <symbol id="i-box" viewBox="0 0 32 32">
+    <path d="M5 10 16 4l11 6v13l-11 6-11-6Z" fill="#63c9a3"/>
+    <path d="m5 10 11 6 11-6M16 16v13"/>
+  </symbol>
+  <symbol id="i-heart" viewBox="0 0 32 32">
+    <path d="M16 27C4 19 2 13 5 8c3-4 9-3 11 2 2-5 8-6 11-2 3 5 1 11-11 19Z" fill="#ff9fb2"/>
+  </symbol>
+  <symbol id="i-user" viewBox="0 0 32 32">
+    <circle cx="16" cy="10" r="6" fill="#ffd9a0"/>
+    <path d="M5 28c1-14 21-14 22 0Z" fill="#ff9fb2"/>
+  </symbol>
+</svg>
+<div class="wrap">
+  <header>
+    <div>
+      <h1><svg class="ic"><use href="#i-book"/></svg>Góc Liên Kết</h1>
+      <div id="hello"></div>
+    </div>
+    <div class="row">
+      <button id="theme" aria-label="Đổi giao diện sáng tối">🌙</button>
+      <button id="login">Đăng nhập</button>
+      <button id="logout" hidden>Đăng xuất</button>
+    </div>
+  </header>
+  <div class="layout">
+    <nav class="box" id="nav"></nav>
+    <main>
+      <section class="box hero">
+        <div>
+          <div class="hand">Đang có</div>
+          <div class="big" id="total">0</div>
+          <div id="clicks">liên kết</div>
+          <button id="random">🎲 Mở ngẫu nhiên</button>
+        </div>
+        <svg class="mascot" viewBox="0 0 360 230" fill="none" stroke="#2a2944" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path class="trail" d="M14 178c55-5 50-92 98-82s-4 62-22 34 24-76 86-86" stroke="#ffffff99" stroke-dasharray="9 6"/>
+          <path class="tw" d="M45 30q3 13 15 16-12 3-15 16-3-13-15-16 12-3 15-16Z" fill="#ffffffaa" stroke="none"/>
+          <path class="tw" style="animation-delay:-1s" d="M335 34q2 9 10 11-8 2-10 11-2-9-10-11 8-2 10-11Z" fill="#f7cf5a" stroke="none"/>
+          <path d="M28 208q14-14 28 0t28 0 28 0" stroke="#ffffff77"/>
+          <g class="float">
+            <path d="m180 44 50-24-22 44-9-16Z" fill="#fff"/>
+            <path d="m199 48 31-28"/>
+          </g>
+          <g class="tail">
+            <path d="M306 160c38 0 42-46 20-62" stroke-width="18"/>
+            <path d="M306 160c38 0 42-46 20-62" stroke="#ffbd70" stroke-width="12"/>
+          </g>
+          <path d="m184 94-6-42 36 22ZM240 74l36-22-6 42Z" fill="#ffd9a0"/>
+          <path d="m187 79-2-16 14 9ZM255 72l14-9-2 16Z" fill="#ff9fb2" stroke="none"/>
+          <ellipse cx="227" cy="108" rx="50" ry="42" fill="#ffd9a0"/>
+          <path d="M217 68v12M227 66v15M237 68v12" stroke="#e59a4c"/>
+          <ellipse class="eye" cx="209" cy="102" rx="4" ry="6" fill="#2a2944"/>
+          <ellipse class="eye" cx="245" cy="102" rx="4" ry="6" fill="#2a2944"/>
+          <ellipse cx="196" cy="116" rx="8" ry="5" fill="#ff9fb2" stroke="none"/>
+          <ellipse cx="258" cy="116" rx="8" ry="5" fill="#ff9fb2" stroke="none"/>
+          <path d="M222 112h10l-5 5ZM227 117q-4 8-11 3M227 117q4 8 11 3"/>
+          <path d="m188 108-22-4M188 118l-21 5M266 108l22-4M266 118l21 5" stroke-width="2"/>
+          <rect x="130" y="136" width="194" height="76" rx="14" fill="#fffdf8"/>
+          <path d="M130 160h194"/>
+          <circle cx="148" cy="148" r="4" fill="#ff9fb2"/>
+          <circle cx="163" cy="148" r="4" fill="#f7cf5a"/>
+          <circle cx="178" cy="148" r="4" fill="#63c9a3"/>
+          <rect x="146" y="172" width="54" height="28" rx="6" fill="#8fb4ff"/>
+          <path d="M214 176h90M214 188h62"/>
+          <ellipse cx="194" cy="136" rx="15" ry="10" fill="#ffd9a0"/>
+          <ellipse cx="260" cy="136" rx="15" ry="10" fill="#ffd9a0"/>
+          <path d="M189 140v5M199 140v5M255 140v5M265 140v5" stroke-width="2"/>
+          <path d="M112 214q120-5 236 0"/>
+        </svg>
+      </section>
+      <div class="row tools">
+        <input id="search" type="search" placeholder="🔍 Tìm trang web...">
+        <select id="sort" aria-label="Sắp xếp">
+          <option value="new">Mới nhất</option>
+          <option value="hot">Nhiều lượt bấm</option>
+          <option value="az">Tên A-Z</option>
+        </select>
+        <button id="add" class="main" hidden>+ Thêm liên kết</button>
+      </div>
+      <div id="grid"></div>
+      <section class="box author" id="author">
+        <div id="aPic" class="avatar">?</div>
+        <div class="info">
+          <h2 id="aName">Tác giả</h2>
+          <p id="aBio">Phần giới thiệu đang được cập nhật.</p>
+          <p id="aHobby"></p>
+          <p><a id="aLink" target="_blank" rel="noopener" hidden>Ghé trang của mình</a></p>
+          <button id="aEdit" hidden>Sửa giới thiệu</button>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+<div id="toast" class="box hand" hidden></div>
+<dialog id="authBox" class="box">
+  <form id="authForm">
+    <h2 id="authTitle">Đăng nhập</h2>
+    <input id="email" type="email" placeholder="Email" required autocomplete="email">
+    <input id="pass" type="password" placeholder="Mật khẩu (ít nhất 6 ký tự)" minlength="6" required>
+    <p class="msg"></p>
+    <div class="row">
+      <button class="main" id="authGo">Đăng nhập</button>
+      <button type="button" id="swap">Tạo tài khoản</button>
+      <button type="button" onclick="authBox.close()">Đóng</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="editBox" class="box">
+  <form id="editForm">
+    <h2 id="editTitle">Thêm liên kết</h2>
+    <input id="fName" placeholder="Tên trang web" required maxlength="60">
+    <input id="fUrl" type="url" placeholder="https://..." required>
+    <textarea id="fDesc" placeholder="Mô tả ngắn" rows="2" maxlength="160"></textarea>
+    <select id="fCat" aria-label="Danh mục"></select>
+    <label><input id="fPin" type="checkbox"> Ghim lên đầu</label>
+    <label>Ảnh cho ô liên kết<input id="fImg" type="file" accept="image/*"></label>
+    <p class="msg"></p>
+    <div class="row">
+      <button class="main">Lưu liên kết</button>
+      <button type="button" onclick="editBox.close()">Đóng</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="authorBox" class="box">
+  <form id="authorForm">
+    <h2>Giới thiệu tác giả</h2>
+    <input id="gName" placeholder="Tên hoặc biệt danh" required maxlength="50">
+    <textarea id="gBio" placeholder="Vài dòng về bạn" rows="3" maxlength="500"></textarea>
+    <input id="gHobby" placeholder="Sở thích" maxlength="150">
+    <input id="gLink" type="url" placeholder="Link trang của bạn (https://...)">
+    <label>Ảnh đại diện<input id="gImg" type="file" accept="image/*"></label>
+    <p class="msg"></p>
+    <div class="row">
+      <button class="main">Lưu giới thiệu</button>
+      <button type="button" onclick="authorBox.close()">Đóng</button>
+    </div>
+  </form>
+</dialog>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+// ===== ĐIỀN 2 DÒNG NÀY (Supabase > Project Settings > API) =====
+const SUPABASE_URL = "DAN_PROJECT_URL_VAO_DAY";
+const SUPABASE_KEY = "DAN_ANON_KEY_VAO_DAY";
+const ADMIN = "06.08.2012.minhdat@gmail.com";
+const BUCKET = "goclienket-anh";
+const CATS = {
+  all: ["Tổng quan", "home"],
+  hoc: ["Học tập", "book"],
+  choi: ["Trò chơi", "game"],
+  cong: ["Công cụ", "tool"],
+  khac: ["Khác", "box"],
+  fav: ["Yêu thích", "heart"],
+};
+const ERRORS = {
+  "Invalid login credentials": "Sai email hoặc mật khẩu.",
+  "User already registered": "Email này đã đăng ký rồi.",
+  "Email not confirmed": "Email chưa được xác nhận.",
+};
+const $ = (id) => document.getElementById(id);
+const sb = SUPABASE_URL.startsWith("http")
+  ? supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { storageKey: "goclienket-auth" } })
+  : null;
+let links = [],
+  author = {},
+  filter = "all",
+  isAdmin = false,
+  signup = false,
+  editing = null,
+  loading = !!sb,
+  favs = [],
+  timer;
+try {
+  favs = JSON.parse(localStorage.goclienket_fav || "[]");
+} catch {}
+
+function el(tag, props = {}, ...kids) {
+  const e = Object.assign(document.createElement(tag), props);
+  e.append(...kids);
+  return e;
+}
+function icon(name) {
+  const s = el("span");
+  s.innerHTML = `<svg class="ic"><use href="#i-${name}"/></svg>`;
+  return s.firstChild;
+}
+function btn(text, onclick, cls = "small") {
+  return el("button", { type: "button", textContent: text, onclick, className: cls });
+}
+function toast(text) {
+  $("toast").textContent = text;
+  $("toast").hidden = false;
+  clearTimeout(timer);
+  timer = setTimeout(() => ($("toast").hidden = true), 2500);
+}
+const inCat = (x, c) =>
+  c === "all" || (c === "fav" ? favs.includes(x.id) : x.danh_muc === c);
+
+function visible() {
+  const q = $("search").value.trim().toLowerCase(),
+    sort = $("sort").value;
+  return links
+    .filter((x) => inCat(x, filter) && (x.ten + " " + x.mo_ta).toLowerCase().includes(q))
+    .sort(
+      (a, b) =>
+        b.ghim - a.ghim ||
+        (sort === "hot"
+          ? b.luot - a.luot
+          : sort === "az"
+            ? a.ten.localeCompare(b.ten, "vi")
+            : b.id - a.id),
+    );
+}
+
+function renderNav() {
+  const items = Object.entries(CATS).map(([key, [name, ic]]) => {
+    const b = el(
+      "button",
+      {
+        className: key === filter ? "on" : "",
+        onclick: () => {
+          filter = key;
+          render();
+        },
+      },
+      icon(ic),
+      name,
+    );
+    b.append(el("small", { textContent: links.filter((x) => inCat(x, key)).length }));
+    return b;
+  });
+  items.push(
+    el(
+      "button",
+      { onclick: () => $("author").scrollIntoView({ behavior: "smooth" }) },
+      icon("user"),
+      "Tác giả",
+    ),
+  );
+  $("nav").replaceChildren(...items);
+}
+
+function card(x) {
+  const cat = CATS[x.danh_muc] || CATS.khac;
+  const pic = x.anh
+    ? el("img", { className: "pic", src: x.anh, alt: "", loading: "lazy" })
+    : el("div", { className: "pic" }, icon(cat[1]));
+  const open = el(
+    "a",
+    { href: x.url, target: "_blank", rel: "noopener", onclick: () => count(x) },
+    pic,
+    el("h3", { textContent: x.ten }),
+    el("p", { textContent: x.mo_ta }),
+  );
+  const actions = el(
+    "div",
+    { className: "row" },
+    btn(favs.includes(x.id) ? "♥ Đã thích" : "♡ Thích", () => toggleFav(x.id)),
+    btn("Chép link", () =>
+      navigator.clipboard.writeText(x.url).then(
+        () => toast("Đã chép link"),
+        () => toast("Không chép được link"),
+      ),
+    ),
+  );
+  if (isAdmin)
+    actions.append(
+      btn("Sửa", () => openEdit(x)),
+      btn("Xóa", () => remove(x)),
+    );
+  const box = el(
+    "article",
+    { className: "box item" },
+    open,
+    el(
+      "div",
+      { className: "row meta" },
+      el("span", { textContent: cat[0] }),
+      el("span", { textContent: x.luot + " lượt bấm" }),
+    ),
+    actions,
+  );
+  if (x.ghim) box.append(el("span", { className: "pin hand", textContent: "📌 Ghim" }));
+  return box;
+}
+
+function render() {
+  renderNav();
+  $("total").textContent = links.length;
+  $("clicks").textContent =
+    "liên kết, " + links.reduce((sum, x) => sum + x.luot, 0) + " lượt ghé";
+  if (loading)
+    return $("grid").replaceChildren(
+      ...[1, 2, 3].map(() => el("div", { className: "box skel" })),
+    );
+  const list = visible();
+  const empty = !sb
+    ? "Chưa cấu hình: hãy điền SUPABASE_URL và SUPABASE_KEY."
+    : "Chưa có liên kết nào ở mục này.";
+  $("grid").replaceChildren(
+    ...(list.length
+      ? list.map(card)
+      : [el("div", { className: "box empty hand", textContent: empty })]),
+  );
+}
+
+function toggleFav(id) {
+  favs = favs.includes(id) ? favs.filter((i) => i !== id) : [...favs, id];
+  try {
+    localStorage.goclienket_fav = JSON.stringify(favs);
+  } catch {}
+  render();
+}
+
+function count(x) {
+  sb.rpc("goclienket_tang_luot", { p_id: x.id }).then(({ error }) => {
+    if (!error) {
+      x.luot++;
+      render();
+    }
+  });
+}
+
+async function load() {
+  const { data, error } = await sb.from("goclienket_lienket").select("*");
+  loading = false;
+  if (error) toast("Không tải được: " + error.message);
+  links = data || [];
+  render();
+}
+
+async function upload(file) {
+  const img = await createImageBitmap(file);
+  const scale = Math.min(1, 1200 / Math.max(img.width, img.height));
+  const canvas = el("canvas", { width: img.width * scale, height: img.height * scale });
+  canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+  const blob = await new Promise((done) => canvas.toBlob(done, "image/webp", 0.85));
+  const path = crypto.randomUUID() + "." + blob.type.split("/")[1];
+  const { error } = await sb.storage
+    .from(BUCKET)
+    .upload(path, blob, { contentType: blob.type });
+  if (error) throw error;
+  return sb.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
+}
+
+function dropImage(url) {
+  const path = url?.split("/" + BUCKET + "/")[1];
+  if (path) sb.storage.from(BUCKET).remove([path]);
+}
+
+// Dùng chung cho 3 biểu mẫu: khóa nút, hiện lỗi, tránh bấm 2 lần
+function onSubmit(id, work) {
+  $(id).onsubmit = async (e) => {
+    e.preventDefault();
+    const msg = $(id).querySelector(".msg"),
+      go = $(id).querySelector(".main");
+    if (!sb) return (msg.textContent = "Chưa cấu hình Supabase.");
+    go.disabled = true;
+    msg.textContent = "Đang xử lý...";
+    try {
+      await work();
+      msg.textContent = "";
+    } catch (err) {
+      msg.textContent = ERRORS[err.message] || "Lỗi: " + err.message;
+    } finally {
+      go.disabled = false;
+    }
+  };
+}
+
+function openDialog(box) {
+  box.querySelector("form").reset();
+  box.querySelector(".msg").textContent = "";
+  box.showModal();
+}
+
+function openEdit(x) {
+  editing = x;
+  openDialog($("editBox"));
+  $("editTitle").textContent = x ? "Sửa liên kết" : "Thêm liên kết";
+  if (x) {
+    $("fName").value = x.ten;
+    $("fUrl").value = x.url;
+    $("fDesc").value = x.mo_ta;
+    $("fCat").value = x.danh_muc;
+    $("fPin").checked = x.ghim;
+  }
+}
+
+async function remove(x) {
+  if (!confirm("Xóa “" + x.ten + "”?")) return;
+  const { error } = await sb.from("goclienket_lienket").delete().eq("id", x.id);
+  if (error) return toast("Lỗi: " + error.message);
+  dropImage(x.anh);
+  toast("Đã xóa liên kết");
+  load();
+}
+
+onSubmit("editForm", async () => {
+  const url = $("fUrl").value.trim(),
+    file = $("fImg").files[0];
+  if (!/^https?:\/\//i.test(url))
+    throw new Error("Đường dẫn phải bắt đầu bằng http:// hoặc https://");
+  const old = editing?.anh || "";
+  const anh = file ? await upload(file) : old;
+  const row = {
+    ten: $("fName").value.trim() || url,
+    url,
+    mo_ta: $("fDesc").value.trim(),
+    danh_muc: $("fCat").value,
+    ghim: $("fPin").checked,
+    anh,
+  };
+  const table = sb.from("goclienket_lienket");
+  const { error } = editing
+    ? await table.update(row).eq("id", editing.id)
+    : await table.insert(row);
+  if (error) throw error;
+  if (file) dropImage(old);
+  $("editBox").close();
+  toast("Đã lưu liên kết");
+  load();
+});
+
+onSubmit("authForm", async () => {
+  const cred = { email: $("email").value.trim(), password: $("pass").value };
+  const { data, error } = signup
+    ? await sb.auth.signUp(cred)
+    : await sb.auth.signInWithPassword(cred);
+  if (error) throw error;
+  if (!data.session) throw new Error("Hãy mở email để xác nhận tài khoản.");
+  $("authBox").close();
+  toast("Xin chào!");
+});
+
+async function loadAuthor() {
+  const { data } = await sb.from("goclienket_tacgia").select("*").maybeSingle();
+  if (!data) return;
+  author = data;
+  $("aName").textContent = data.ten;
+  $("aBio").textContent = data.gioi_thieu;
+  $("aHobby").textContent = data.so_thich ? "Sở thích: " + data.so_thich : "";
+  const ok = /^https?:\/\//i.test(data.lien_he);
+  $("aLink").hidden = !ok;
+  if (ok) $("aLink").href = data.lien_he;
+  $("aPic").replaceWith(
+    data.anh
+      ? el("img", { id: "aPic", className: "avatar", src: data.anh, alt: data.ten })
+      : el("div", {
+          id: "aPic",
+          className: "avatar",
+          textContent: data.ten[0].toUpperCase(),
+        }),
+  );
+}
+
+onSubmit("authorForm", async () => {
+  const file = $("gImg").files[0],
+    old = author.anh || "";
+  const anh = file ? await upload(file) : old;
+  const { error } = await sb
+    .from("goclienket_tacgia")
+    .upsert({
+      id: 1,
+      ten: $("gName").value.trim() || "Tác giả",
+      gioi_thieu: $("gBio").value.trim(),
+      so_thich: $("gHobby").value.trim(),
+      lien_he: $("gLink").value.trim(),
+      anh,
+    });
+  if (error) throw error;
+  if (file) dropImage(old);
+  $("authorBox").close();
+  loadAuthor();
+});
+
+$("aEdit").onclick = () => {
+  openDialog($("authorBox"));
+  $("gName").value = author.ten || "";
+  $("gBio").value = author.gioi_thieu || "";
+  $("gHobby").value = author.so_thich || "";
+  $("gLink").value = author.lien_he || "";
+};
+$("swap").onclick = () => {
+  signup = !signup;
+  $("authTitle").textContent = $("authGo").textContent = signup ? "Đăng ký" : "Đăng nhập";
+  $("swap").textContent = signup ? "Đã có tài khoản" : "Tạo tài khoản";
+};
+$("random").onclick = () => {
+  const list = visible();
+  if (!list.length) return toast("Chưa có liên kết để mở");
+  const x = list[Math.floor(Math.random() * list.length)];
+  window.open(x.url, "_blank", "noopener");
+  count(x);
+};
+$("fCat").append(
+  ...["hoc", "choi", "cong", "khac"].map((k) => new Option(CATS[k][0], k)),
+);
+$("login").onclick = () => openDialog($("authBox"));
+$("logout").onclick = () => sb.auth.signOut({ scope: "local" });
+$("add").onclick = () => openEdit(null);
+$("search").oninput = $("sort").onchange = render;
+$("theme").onclick = () => {
+  const dark = document.documentElement.classList.toggle("dark");
+  $("theme").textContent = dark ? "☀️" : "🌙";
+  try {
+    localStorage.goclienket_theme = dark ? "dark" : "";
+  } catch {}
+};
+try {
+  if (localStorage.goclienket_theme === "dark") $("theme").click();
+} catch {}
+
+const hour = new Date().getHours();
+const hi =
+  "Chào buổi " + (hour < 11 ? "sáng" : hour < 14 ? "trưa" : hour < 18 ? "chiều" : "tối");
+$("hello").textContent = hi + ", bấm vào ô để mở trang web.";
+render();
+if (sb) {
+  sb.auth.onAuthStateChange((_, session) => {
+    const mail = session?.user.email;
+    isAdmin = mail?.toLowerCase() === ADMIN;
+    $("login").hidden = !!mail;
+    $("logout").hidden = !mail;
+    $("add").hidden = $("aEdit").hidden = !isAdmin;
+    $("hello").textContent = mail
+      ? hi + ", " + mail.split("@")[0] + (isAdmin ? " (Admin)" : "")
+      : hi + ", bấm vào ô để mở trang web.";
+    render();
+  });
+  load();
+  loadAuthor();
+}
+</script>
+</body>
+</html>
